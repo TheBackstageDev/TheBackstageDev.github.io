@@ -70,7 +70,7 @@ const translations = {
 
     pt: {
         // BOOT SEQUENCE
-        "Press the power button to boot up the BACKSTAGE OS portfolio.": "Aperte o botão de ligar para iniciar o portfólio BACKSTAGE OS.",
+        "Press the power button (Or press ENTER) to boot up the BACKSTAGE OS portfolio.": "Aperte o botão de ligar (ou aperte ENTER) para iniciar o portfólio BACKSTAGE OS.",
 
         "WELCOME VISITOR. BOOTING UP SOON. /": "BEM-VINDO, VISITANTE. INICIALIZANDO...  /",
         "WELCOME VISITOR. BOOTING UP SOON. -": "BEM-VINDO, VISITANTE. INICIALIZANDO...  -",
@@ -665,9 +665,15 @@ function executeCommand()
 
 function keyboardCommands(event)
 {
-    if (currentMode === "STARTUP" || currentMode === "SHUTDOWN")
+    if (currentMode === "SHUTDOWN" && event.key === "Enter")
+    {
+        bootPC();
         return;
-
+    }
+        
+    if (currentMode === "STARTUP")
+        return;
+         
     clicksound.currentTime = 0;
 
     if (commandMode)
@@ -1465,8 +1471,9 @@ bootText.innerText = translate(bootText.innerText);
 let booting = true;
 let bootID = 0;
 
-powerButton.addEventListener("click", async () => {
-    if (booting)
+async function bootPC()
+{
+     if (booting)
     {
         booting = false;
         const id = ++bootID;
@@ -1526,6 +1533,10 @@ powerButton.addEventListener("click", async () => {
     commandPromptIndex = -1;
     
     clearConsole();
+}
+
+powerButton.addEventListener("click", () => {
+   bootPC();
 });
 
 initFilesystem();
