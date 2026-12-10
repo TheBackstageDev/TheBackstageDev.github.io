@@ -1000,7 +1000,7 @@ function renderProjects()
     addMessage(`${translate("STATUS:")} ${translate(project.status)}`);
     addMessage(`${translate("LANGUAGE:")} ${project.language}`);
     addMessage(translate("LINK:"));
-    addMessage(project.link, "link", true);
+    addMessage(project.link, "link", true, project.link);
     addMessage(".");
 
     addMessage("DESCRIPTION:");
