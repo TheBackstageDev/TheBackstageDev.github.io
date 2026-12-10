@@ -39,7 +39,7 @@ const projects = [
         directory: "MOLECULAR_DYNAMICS",
         status: "REWRITING",
         language: "C++",
-        link: "github.com/TheBackstageDev/Genesis",
+        link: "https://github.com/TheBackstageDev/Genesis",
         description: [
             "A MOLECULAR DYNAMICS SIMULATION APPLICATION.",
             "THE PROJECT AIMS TO SIMULATE PARTICLE INTERACTIONS,",
@@ -78,7 +78,7 @@ const projects = [
         directory: "VULKAN_ENGINE",
         status: "PAUSED",
         language: "C++",
-        link: "github.com/TheBackstageDev/TheBackstageOfRealityGame",
+        link: "https://github.com/TheBackstageDev/TheBackstageOfRealityGame",
         description: [
             "A GRAPHICS ENGINE PROJECT STARTED IN 2025.",
             "AN EXPLORATION OF LOW-LEVEL GRAPHICS",
@@ -106,7 +106,7 @@ const projects = [
         directory: "TBOR",
         language: "LUAU",
         status: "ENDED",
-        link: "www.roblox.com/games/7554135818",
+        link: "https://www.roblox.com/games/7554135818",
         description: [
             "MY FIRST TRUE CODING EXPERIENCE (2021 - 2023)",
             "IT IS A GAME ABOUT THE BACKROOMS CREEPY PASTA",
