@@ -999,7 +999,8 @@ function renderProjects()
 
     addMessage(`${translate("STATUS:")} ${translate(project.status)}`);
     addMessage(`${translate("LANGUAGE:")} ${project.language}`);
-    addMessage(`${translate("LINK:")} ${project.link}`);
+    addMessage(translate("LINK:"));
+    addMessage(project.link, "link", true);
     addMessage(".");
 
     addMessage("DESCRIPTION:");
@@ -1243,8 +1244,13 @@ function renderContact()
     addMessage(".");
 
     addMessage("CONTACT CHANNELS");
-    addMessage("EMAIL:       gabevegarath@gmail.com");
-    addMessage("GITHUB:      github.com/TheBackstageDev");
+    addMessage("EMAIL: ", "system", true);
+    addMessage("gabevegarath@gmail.com", "link", true,
+        "mailto:gabevegarath@gmail.com");
+
+    addMessage("GITHUB: ", "system", true);
+    addMessage("github.com/TheBackstageDev", "link", true,
+        "https://github.com/TheBackstageDev");
     //addMessage("LINKEDIN:  ");
     addMessage(".");
 
@@ -1312,11 +1318,12 @@ function renderPage(mode)
 // CONSOLE
 let overwriterender = true;
 
-function addMessage(text, type = "system", normalcase)
+function addMessage(text, type = "system", normalcase, href)
 {
     const message = {
         text: normalcase ? translate(String(text)) : translate(String(text)).toUpperCase(),
-        type: type
+        type: type,
+        href: href
     };
 
     consoleMessages.push(message);
@@ -1357,14 +1364,29 @@ function renderConsole()
 
     consoleMessages.forEach(message => {
         const line = document.createElement("div");
-        
+
         line.classList.add("console-line");
         line.classList.add(`console-line--${message.type}`);
 
-        line.textContent = message.text;
-        
         if (message.text === ".")
+        {
             line.textContent = " ";
+        }
+        else if (message.type === "link" && message.href)
+        {
+            const anchor = document.createElement("a");
+
+            anchor.textContent = message.text;
+            anchor.href = message.href;
+            anchor.target = "_blank";
+            anchor.rel = "noopener noreferrer";
+
+            line.appendChild(anchor);
+        }
+        else
+        {
+            line.textContent = message.text;
+        }
 
         output.appendChild(line);
     });

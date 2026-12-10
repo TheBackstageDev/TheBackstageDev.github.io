@@ -219,6 +219,20 @@ p {
     margin: 0;
 }
 
+.console-line--link a
+{
+    color: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+    transition: color 0.15s ease;
+}
+
+.console-line--link a:hover
+{
+    color: white;
+    text-shadow: 0 0 6px currentColor;
+}
+
 .console-line--logo {
     color: var(--primary-text-color);
     text-align: center;
